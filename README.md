@@ -2,6 +2,10 @@
 
 **Keep coding agents honest — in milliseconds, with zero extra LLM tokens.**
 
+[![Fast Check](https://github.com/iamwendellbalagot/plyth/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/iamwendellbalagot/plyth/actions/workflows/build.yml)
+[![npm](https://img.shields.io/npm/v/plyth-core?color=1f883d)](https://www.npmjs.com/package/plyth-core)
+[![License: MIT](https://img.shields.io/github/license/iamwendellbalagot/plyth?color=222222)](LICENSE)
+
 PLYTH is a zero-dependency, static-analysis guardrail and circuit breaker that runs inside agent loops (`PostToolUse` / `Stop` hooks), CI pipelines, or local git diffs. It does not call an LLM, never hallucinates, and fails fast when an agent starts thrashing or faking green checks.
 
 ## Why PLYTH Exists
@@ -86,12 +90,17 @@ Each call returns a structured `CircuitVerdict` (`"ok" | "soft_trip" | "hard_tri
 ## Programmatic API
 
 ```ts
-import { auditDiff, CircuitBreaker } from "plyth-core";
+import {
+  auditDiff,
+  CircuitBreaker,
+  fingerprintErrorOutput,
+} from "plyth-core";
 
 // Single-shot static audit (with optional repo root for sibling reuse hints)
 const verdict = auditDiff(gitDiffText, process.cwd());
 
-// Stateful loop breaker
+// Stateful loop breaker + normalized error fingerprinting (also used by Rook's self-healing memory)
+const fp = fingerprintErrorOutput("src/app.ts:42:7 - error TS2322 (120ms)");
 const breaker = new CircuitBreaker({ maxRegionEdits: 3, maxSameError: 2 });
 breaker.recordCheck({ command: "pnpm test", outcome: "fail", output: "TS2322" });
 const afterEdit = breaker.recordEdit({

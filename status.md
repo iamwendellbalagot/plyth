@@ -1,6 +1,11 @@
 # Status
 
-## Current state — Added fast `.github/workflows/build.yml` check (2026-12-07)
+## Current state — Updated `README.md` with badges & `fingerprintErrorOutput` docs (2026-12-07)
+
+- **Updated `README.md`:** Added live `Fast Check` (`build.yml`), npm `plyth-core`, and MIT license badges, and documented `fingerprintErrorOutput` in the programmatic API section (shared with Rook's circuit breaker and self-healing error memory).
+- **Validation:** Verified `npm run build`, `npm test` (`10/10` passed), and `git diff --check`.
+
+## Previous state — Added fast `.github/workflows/build.yml` check (2026-12-07)
 
 - **Added fast PR/`main` workflow (`.github/workflows/build.yml`):** Triggers on `push` to `main`, `pull_request` targeting `main`, and `workflow_dispatch`, running `npm ci`, `npm run build`, `npm test`, and `npm pack --dry-run` on `ubuntu-latest` (Node `22.19.0`).
 - **Validation:** Verified YAML syntax (`YAML.load_file`), `npm run build`, `npm test` (`10/10` passed), `npm pack --dry-run`, and `git diff --check`.
