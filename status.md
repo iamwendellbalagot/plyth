@@ -1,6 +1,11 @@
 # Status
 
-## Current state — PLYTH v0.2.0 standalone circuit breaker (2026-12-07)
+## Current state — Added fast `.github/workflows/build.yml` check (2026-12-07)
+
+- **Added fast PR/`main` workflow (`.github/workflows/build.yml`):** Triggers on `push` to `main`, `pull_request` targeting `main`, and `workflow_dispatch`, running `npm ci`, `npm run build`, `npm test`, and `npm pack --dry-run` on `ubuntu-latest` (Node `22.19.0`).
+- **Validation:** Verified YAML syntax (`YAML.load_file`), `npm run build`, `npm test` (`10/10` passed), `npm pack --dry-run`, and `git diff --check`.
+
+## Previous state — PLYTH v0.2.0 standalone circuit breaker (2026-12-07)
 
 - **Detached from Rook & pivoted to standalone circuit breaker:** Removed legacy v0.1 Rook-specific wrappers (`baseline.ts`, `change-review.ts`, `inference-flow.ts`, `statistics.ts`, `trace.ts`, `docs/rook.md`) and rebuilt `src/` from scratch as **"the deterministic circuit breaker for coding agents"** (`plyth-core@0.2.0`, exposing both `plyth` and `plyth-core` CLI bins).
 - **Implemented zero-LLM deterministic auditors (`src/auditors/`):**
