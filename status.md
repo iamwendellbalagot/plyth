@@ -1,32 +1,20 @@
 # Status
 
-## Current state
+## Current state — PLYTH v0.2.0 standalone circuit breaker (2026-12-07)
 
-- **Published and verified:** `plyth-core@0.1.2` adds global PLYTH/non-Node workspace support and integrated-by-default setup; paired `rook-agent@0.1.1` adds workspace-first/global-second runtime resolution and `/plyth status|enable|disable` while preserving trace commands. Registry integrity matches the packed artifacts: PLYTH `sha512-Q5eV5toCYYC56dYrQVGW+NYb8b+ObP7frTW4rS2kTPJlwk+t8zISnwUx9VCPGWzRL8Rja+JufY2SpV2cdaz0tA==`; Rook `sha512-eMsHDxGYaQUeuMPkgCrsqXKoqNt1WBqGOnjBt15O4D+zaNm4LyLAk9c/isUVvqmi5Z3BRg79l4NE1C8ZYFcopQ==`. Validation: PLYTH 26/26 tests/build/no-unused checks/package dry-run; Rook 325 passed, 1 skipped, typecheck/build/package dry-run.
-- **`plyth-core@0.1.1` is live on npm.** Adds global Rook detection while preferring local installs and validating capability. Registry `latest` and integrity match the packed artifact (`55fd42c954857bcf8a98a8dd6f32b1a6ca1f2a18`, `sha512-Ei1yCQBfEFW2/y9JyjswLJ/PsvjIcqCQVToWBLTm7Vt+b26cAZmvdkl0K4ZPCi5vwR5PgGUKIt+qF0oiPAihIw==`). PLYTH passes 26/26 tests, build, no-unused checks, and formatting. A clean install of published `plyth-core@0.1.1` with globally installed `rook-agent@0.1.0` configured PLYTH without adding Rook locally; global Rook smoke passed.
-- **Rook modularization and workspace installer prepared.** PLYTH is an optional peer resolved from the active workspace; Rook starts without it. Packed Rook was installed/smoke-tested alone, then packed PLYTH configured integrated mode and uninstalled cleanly. Rook full test suite now passes (323 passed, one Linux-only Bubblewrap test skipped on macOS); typecheck/build/no-unused checks pass. Only confirmed dead code was removed. Npm `rook` belongs to another maintainer, so no Rook publish attempt was made.
-- **Targeted recovery comparison complete; revised signal unproven.** All nine off/prompt/integrated cells passed; all agents tested before editing and passed on their first post-edit verification, so there were zero persistent-failure opportunities and no recovery messages. No efficacy inference is possible for the revised signal. Combined with the prior checkpoint comparison, no dynamic PLYTH coding benefit is demonstrated. Keep default-off and stop expansion unless a naturally recurring failed-check workflow is available. Full report/raw data: sibling Rook `evals/plyth-recovery-comparison/REPORT.md` and `runs.jsonl`.
-- **Controlled Rook comparison complete: no dynamic benefit demonstrated over prompt-only.** All 18 frozen off/prompt/integrated cells passed unchanged independent tests with only allowed source edits and no guard violations. Each arm used 36 provider requests/30 tool calls; dynamic checkpoints were delivered after edits in all six integrated cells, but outcomes and AI-reviewed rubric scores matched prompt-only and paired elapsed time was essentially level. Recovery signals were not exercised because model-run tests happened after edits. Full report/raw results: sibling Rook `evals/plyth-integrated-comparison/REPORT.md` and `runs.jsonl`. Keep integrated default-off; this is not a general efficacy claim.
-- **Rook integrated inference-loop prototype implemented; one live vertical slice completed (2026-11-21).** Added exported `IntegratedPlythFlow` with task-local change checkpoints, repeated-failure signals, and stale-verification notices under UTF-8/task budgets. Provider-free validation: PLYTH build and 19 tests; Rook typecheck/build and 40 focused extension/lifecycle/scripted-Pi tests. One fresh synthetic task in Rook integrated mode delivered a task checkpoint to the next model-bound context after an edit; its independent 3-test check passed without modifying tests. This is delivery evidence only; no off/prompt-only comparison or effectiveness claim. Full attempt record: sibling Rook `evals/plyth-integrated-live/2026-11-21-vertical-slice.md`.
-
-- **Rook-hosted simplicity review finish evaluation: NO-GO for expansion (2026-11-21).** Eight paired synthetic cases on `openai/gpt-6.1-sol`: PLYTH 3/4 useful simplification catches and two invalid/empty reports; generic review 4/4 catches and 8/8 usable reports. Neither condition made a harmful recommendation, but PLYTH used 22 requests versus 8 and higher observed tokens/time. Frozen go threshold failed. Keep only as an explicit experimental Rook feature if desired; no adapters, automation, efficacy claim, or further tuning round. Full results and caveats in Rook `evals/simplicity-finish/REPORT.md`; exact attempts are retained in `runs/RESULTS.jsonl`. Stopped phase4 pilot artifacts were not touched.
-- Explicit Rook MVP development is complete. The eight-task, 24-run R0/R1/R2 pilot was frozen in Rook commit `ead887e` with `openai/gpt-6.1-sol`/high thinking, but was halted after one noncompliant cell: an unauthorized file was created and the coding request cap was exceeded. No remaining cell ran; do not resume without a new user decision and preregistration. See Rook `evals/phase4-pilot/STOP_REPORT.md`.
-- PLYTH remains a standalone package; Rook is its first host. Legacy prediction APIs/defaults are preserved. Automatic review, other-agent adapters, legacy removal and publishing are conditional/separate decisions.
-
-## Completed
-
-- Version-1 request/result contracts bind findings to host-captured scope, content revision, attribution and limitations.
-- Rook captures task-start dirty paths, excludes pre-existing files by default, supports explicit mixed scope, and safely includes untracked contents/project guidance.
-- Review limits are now 32,000 conservative UTF-8 byte units, four read/search calls, four provider requests, and 8,000 output tokens per response. Report validation remains fail-closed; explicit metrics callbacks can capture bounded execution diagnostics without enabling default persistence.
-- Unknown attribution or omitted/unverifiable context forces partial coverage. Symbol/line labels and task-window authorship are not semantically verified. Exact limits: [docs/rook.md](docs/rook.md).
-
-## Validation
-
-- 15 PLYTH tests/build; 65 focused Rook tests plus one inference-free pinned-SDK review test; typecheck/build and changed-file formatting/diff checks pass.
-- No live provider calls were made during MVP development or pilot preparation. The one pilot inference and its full limitations are recorded in Rook `evals/phase4-pilot/`.
-- No demonstrated benefit: [prior bounded study](evals/phase3-final/report.md), [prior live comparison](evals/latest-features-live/report.md).
+- **Detached from Rook & pivoted to standalone circuit breaker:** Removed legacy v0.1 Rook-specific wrappers (`baseline.ts`, `change-review.ts`, `inference-flow.ts`, `statistics.ts`, `trace.ts`, `docs/rook.md`) and rebuilt `src/` from scratch as **"the deterministic circuit breaker for coding agents"** (`plyth-core@0.2.0`, exposing both `plyth` and `plyth-core` CLI bins).
+- **Implemented zero-LLM deterministic auditors (`src/auditors/`):**
+  - `diff-parser.ts`: Unified git diff parser with single-line hunk support and synthetic diff builder.
+  - `test-integrity.ts`: Detects `.skip`/`.only`/`#[ignore]`/`@pytest.mark.skip`, tautology assertions, and net assertion removals.
+  - `escape-hatches.ts`: Detects `as any`, `@ts-ignore`, `@ts-expect-error`, `eslint-disable`, `biome-ignore`, `#[allow(...)]`, `# type: ignore`, `# noqa`, and empty `catch {}` blocks.
+  - `blast-radius.ts`: Flags newly added manifest dependencies (`package.json`, `Cargo.toml`) and configurable file/line churn thresholds.
+  - `reuse-hints.ts`: Bounded repo helper scanner surfacing concrete sibling utilities when similar local helpers are introduced.
+- **Implemented stateful `CircuitBreaker`, adapters, and CLI (`src/breaker.ts`, `src/audit.ts`, `src/state-store.ts`, `src/adapters/{claude-code,generic}.ts`, `src/cli.ts`, `bin/plyth.mjs`):**
+  - Trips on same-region edit churn (`maxRegionEdits`), `A -> B -> A` edit oscillation, repeated identical failures, `E1 -> E2 -> E1` error ping-pong, and post-failure integrity escapes, resetting cleanly on passing checks.
+  - Supports `plyth check [--staged] [--base <ref>] [--strict] [--json]`, `plyth hook claude-code`, `plyth hook generic`, `plyth init claude-code`, `plyth status`, and `plyth reset`.
+- **Historical archives preserved:** `evals/` remains untouched.
+- **Validation:** `npm run build`, `npm test` (`tests/diff-auditors.test.mjs`, `tests/breaker.test.mjs`, `tests/adapters-cli.test.mjs` — 10/10 passed), compiled CLI smoke (`plyth --help`, `plyth init claude-code`, piped `hook generic`), `npm pack --dry-run` (`20.0 kB` gzipped / `74.8 kB` unpacked, 32 files), and `git diff --check`.
 
 ## Next
 
-- Commit the completed PLYTH and Rook changes after reviewing diffs; publish new versions only if explicitly continuing release work.
-- Any off/prompt/integrated comparison requires a separate frozen protocol with untouched tasks and independent checks. Preserve the stopped pilot artifacts and all existing user-owned untracked Rook files.
+- Wire real-world Claude Code hook dogfooding and benchmark on multi-file failure-recovery tasks before cutting a `0.2.0` npm release (publish only when explicitly authorized).

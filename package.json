@@ -1,7 +1,7 @@
 {
   "name": "plyth-core",
-  "version": "0.1.2",
-  "description": "Local-first outcome tracking and experimental feedback for coding agents.",
+  "version": "0.2.0",
+  "description": "Deterministic circuit breaker and diff-integrity guardrails for coding agents.",
   "license": "MIT",
   "author": "Wendell Balagot",
   "repository": {
@@ -14,17 +14,21 @@
   },
   "keywords": [
     "coding-agents",
-    "developer-tools",
-    "local-first"
+    "circuit-breaker",
+    "claude-code",
+    "guardrails",
+    "static-analysis",
+    "diff-audit"
   ],
   "type": "module",
   "bin": {
+    "plyth": "bin/plyth.mjs",
     "plyth-core": "bin/plyth.mjs"
   },
   "files": [
     "dist",
-    "docs",
-    "bin/plyth.mjs"
+    "bin/plyth.mjs",
+    "README.md"
   ],
   "exports": {
     ".": {
@@ -36,11 +40,12 @@
     "node": ">=22.6.0"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "rm -rf dist && tsc -p tsconfig.json",
     "prepack": "npm run build",
-    "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test"
+    "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test tests/*.test.mjs"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "typescript": "7.0.2"
   }
 }
